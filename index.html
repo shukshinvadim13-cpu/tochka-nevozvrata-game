@@ -465,7 +465,7 @@ const slT=new THREE.CanvasTexture(cv(8,64,(g,w,h)=>{const r=g.createLinearGradie
 [38.7,49.3].forEach(z=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(400,1.6),new THREE.MeshStandardMaterial(Object.assign({map:slT,transparent:true,depthWrite:false,roughness:.6},po)));m.rotation.x=-PI/2;m.position.set(0,.045,z);scene.add(m)});
 }catch(e){console.warn('детали города',e)}})();
 /* ===== v3: адаптивное разрешение (держит FPS на iPhone) ===== */
-(()=>{let acc=0,n=0,last=performance.now(),dr=1;(function f(){requestAnimationFrame(f);const now=performance.now(),d=now-last;last=now;if(!started||paused||d>250)return;acc+=d;n++;if(acc>2000){const fps=1000*n/acc;acc=0;n=0;if(fps<42)dr=Math.max(.6,dr-.12);else if(fps>57&&dr<1)dr=Math.min(1,dr+.06);try{const want=Math.min(devicePixelRatio,QS.pr)*dr;if(Math.abs(R.getPixelRatio()-want)>.01){R.setPixelRatio(want);resize()}}catch(e){}}})()})();
+(()=>{let acc=0,n=0,last=performance.now(),dr=1;const f=()=>{requestAnimationFrame(f);const now=performance.now(),d=now-last;last=now;if(!started||paused||d>250)return;acc+=d;n++;if(acc>2000){const fps=1000*n/acc;acc=0;n=0;if(fps<42)dr=Math.max(.6,dr-.12);else if(fps>57&&dr<1)dr=Math.min(1,dr+.06);try{const want=Math.min(devicePixelRatio,QS.pr)*dr;if(Math.abs(R.getPixelRatio()-want)>.01){R.setPixelRatio(want);resize()}}catch(e){}}};requestAnimationFrame(f)})();
 /* ===== погода и частицы ===== */
 const NP=2500,pp=new Float32Array(NP*3);for(let i=0;i<NP;i++){pp[i*3]=Math.random()*60-30;pp[i*3+1]=Math.random()*25;pp[i*3+2]=Math.random()*60-30}
 const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
